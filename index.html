@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Insight</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">STUDY SMARTER</div>
+      <h1>PDF <span>Insight</span></h1>
+      <p class="subtitle">Turn lengthy PDFs into clear, useful study notes.</p>
+    </header>
+
+    <section class="upload-card">
+      <h2>Upload your PDF</h2>
+      <p>Select a text-based PDF to generate a quick summary and keywords.</p>
+      <form method="POST" enctype="multipart/form-data">
+        <label class="file-label" for="pdf">Choose PDF file</label>
+        <input id="pdf" type="file" name="pdf" accept=".pdf,application/pdf" required>
+        <button type="submit">Analyze PDF</button>
+      </form>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    </section>
+
+    {% if result %}
+    <section class="results">
+      <h2>Your PDF insights</h2>
+      <div class="panel">
+        <h3>Quick summary</h3>
+        {% if result.summary %}
+          <ul>{% for sentence in result.summary %}<li>{{ sentence }}</li>{% endfor %}</ul>
+        {% else %}<p>No summary could be generated.</p>{% endif %}
+      </div>
+      <div class="panel">
+        <h3>Important keywords</h3>
+        <div class="chips">{% for word in result.keywords %}<span>{{ word }}</span>{% endfor %}</div>
+      </div>
+      <div class="panel">
+        <h3>Extracted text preview</h3>
+        <p class="preview">{{ result.pages_text }}</p>
+      </div>
+    </section>
+    {% endif %}
+    <footer>PDF Insight · Your study companion</footer>
+  </main>
+</body>
+</html>
